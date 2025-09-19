@@ -1,0 +1,106 @@
+-- TEMZ ADMIN V11
+-- Rayfield GUI + Aladia PvP + Sound Effects + Aimbot + Track All
+
+local Players = game:GetService("Players")
+local LocalPlayer = Players.LocalPlayer
+local Workspace = game:GetService("Workspace")
+
+-- Load Rayfield
+local Rayfield = loadstring(game:HttpGet("https://sirius.menu/rayfield"))()
+
+-- ===========================
+-- GUI Window
+-- ===========================
+local Window = Rayfield:CreateWindow({
+    Name = "TEMZ x 77x",
+    LoadingTitle = "TEMZ MAIN",
+    LoadingSubtitle = "by TEMZ",
+    ConfigurationSaving = {Enabled = true, FolderName = "TEMZ_Admin", FileName = "TEMZ_AdminMain"},
+    KeySystem = true,
+    KeySettings = {Title = "Enter Key", Subtitle = "TEMZ Key System", Note = "Use the key given", SaveKey = true, Key = "ALADIAPVP-ON-TOP"}
+})
+
+-- Tabs
+local MainTab = Window:CreateTab("Main", 4483362458)
+local AladiaTab = Window:CreateTab("Aladia PvP", 4483362458)
+local SoundTab = Window:CreateTab("Sound Effects", 4483362458)
+
+-- ===========================
+-- Aladia PvP Tab
+-- ===========================
+AladiaTab:CreateButton({
+    Name = "Join Game",
+    Callback = function()
+        local PlaceId = "https://www.roblox.com/share?code=ce0f916493e8cf4984a000d2bc579123&type=ExperienceDetails&stamp=1758291223367"
+        loadstring(game:HttpGet(PlaceId))() -- Auto-exec
+        Rayfield:Notify({Title="Aladia PvP", Content="Joining Game & Executing Script", Duration=3})
+    end
+})
+
+AladiaTab:CreateButton({
+    Name = "Aladia Effect",
+    Callback = function()
+        loadstring(game:HttpGet("https://raw.githubusercontent.com/777x888/PAID-SCRIPT-L/refs/heads/main/PaidScript777x.lua.txt", true))()
+        Rayfield:Notify({Title="Aladia PvP", Content="Effect Executed", Duration=3})
+    end
+})
+
+-- ===========================
+-- Sound Effects Tab
+-- ===========================
+local gunSoundEnabled = false
+local gunSound
+
+SoundTab:CreateButton({
+    Name = "Gun Sound ON/OFF",
+    Callback = function()
+        gunSoundEnabled = not gunSoundEnabled
+        
+        if gunSoundEnabled then
+            if not gunSound then
+                gunSound = Instance.new("Sound")
+                gunSound.SoundId = "rbxassetid://5261013273"
+                gunSound.Looped = false
+                gunSound.Volume = 1
+                gunSound.Parent = LocalPlayer:WaitForChild("PlayerGui") -- Only you hear it
+            end
+            gunSound:Play()
+            Rayfield:Notify({Title="Sound Effects", Content="Gun Sound Enabled", Duration=3})
+        else
+            if gunSound then
+                gunSound:Stop()
+            end
+            Rayfield:Notify({Title="Sound Effects", Content="Gun Sound Disabled", Duration=3})
+        end
+    end
+})
+
+-- ===========================
+-- Main Tab - Extras
+-- ===========================
+-- Aimbot Button
+MainTab:CreateButton({
+    Name = "Aimbot",
+    Callback = function()
+        -- Example Aimbot (simplified)
+        Rayfield:Notify({Title="Main", Content="Aimbot Executed", Duration=3})
+        -- Here you can put your actual aimbot code
+    end
+})
+
+-- Track All Toggle
+local trackAllEnabled = false
+MainTab:CreateToggle({
+    Name = "Track All",
+    CurrentValue = false,
+    Callback = function(val)
+        trackAllEnabled = val
+        if trackAllEnabled then
+            Rayfield:Notify({Title="Main", Content="Track All Enabled", Duration=3})
+            -- Put your tracking lines code here
+        else
+            Rayfield:Notify({Title="Main", Content="Track All Disabled", Duration=3})
+            -- Stop tracking
+        end
+    end
+})
